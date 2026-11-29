@@ -1,82 +1,21 @@
-> [!WARNING]  
-> This version has not been under development for over a year. Im working on a rewrite / relaunch within a private beta - to gather feedback without wasting everyones time by publishing incomplete software. Please contact me if youre interested to join.
+# 烛照 Zhuzhao
 
-# LLocalSearch
+> LLocalSearch：完全本地运行的 LLM 搜索聚合器，多智能体协作规划搜索、自托管无外部依赖。
 
-## What it is and what it does
+本仓是 [nilsherzig/LLocalSearch](https://github.com/nilsherzig/LLocalSearch) 的社区保存性分叉（community preservation fork），定位为**老仓兼容维护**：底层更新、不重写、接口冻结，保上游分支可落。
 
-LLocalSearch is a wrapper around locally running `Large Language Models` (like ChatGTP, but a lot smaller and less "smart") which allows them to choose from a set of tools. These tools allow them to search the internet for current information about your question. This process is recursive, which means, that the running LLM can freely choose to use tools (even multiple times) based on the information its getting from you and other tool calls. 
+## 这是什么
 
-[demo.webm](https://github.com/nilsherzig/LLocalSearch/assets/72463901/e13e2531-05a8-40af-8551-965ed9d24eb4)
+- **原版完整保留**：原项目代码与历史原样保存，原版 README 见 [`docs/README-upstream*`](./docs/)。
+- **许可原样保留**：Apache-2.0，见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)。
+- **致谢**：原项目作者与贡献者名单见 [ACKNOWLEDGMENTS.md](./ACKNOWLEDGMENTS.md)。
+- 上游仓库已归档（archived）。本仓为社区保存性分叉，不做上游邀约。
 
-### Why would I want to use this and not something from `xy`?
+## 为什么保存它
 
-The long term plan, which OpenAI is [selling](https://www.adweek.com/media/openai-preferred-publisher-program-deck/) to big media houses:
+本地搜索在传统软件与 AI 系统转换过程中具有高价值：作为架构标本、兼容性基座与训练场素材持续可用。上游若复活，本仓按既定承诺体面归还并指向继任。
 
-> Additionally, members of the program receive priority placement and “richer brand expression” in chat conversations, and their content benefits from more prominent link treatments. 
+## 上游
 
-If you dislike the idea of getting manipulated by the highest bidder, you might want to try some less discriminatory alternatives, like this project. 
-
-### Features
-
-- 🕵‍♀ Completely local (no need for API keys) and thus a lot more privacy respecting
-- 💸 Runs on "low end" hardware (the demo video uses a 300€ GPU)
-- 🤓 Live logs and links in the answer allow you do get a better understanding about what the agent is doing and what information the answer is based on. Allowing for a great starting point to dive deeper into your research.
-- 🤔 Supports follow up questions
-- 📱 Mobile friendly design
-- 🌓 Dark and light mode
-
-
-## Road-map
-
-### I'm currently working on 👷
-
-#### Support for LLama3 🦙
-
-The langchain library im using does not respect the LLama3 stop words, which results in LLama3 starting to hallucinate at the end of a turn. I have a working patch (checkout the experiments branch), but since im unsure if my way is the right way to solve this, im still waiting for a response from the  [langchaingo](https://github.com/tmc/langchaingo) team.
-
-#### Interface overhaul 🌟
-
-An Interface overhaul, allowing for more flexible panels and more efficient use of space. 
-Inspired by the current layout of [Obsidian](https://obsidian.md)
-
-#### Support for chat histories / recent conversations 🕵‍♀
-
-Still needs a lot of work, like refactoring a lot of the internal data structures to allow for more better and more flexible ways to expand the functionality in the future without having to rewrite the whole data transmission and interface part again.
-
-
-### Planned (near future)
-
-#### User Accounts 🙆
-
-Groundwork for private information inside the rag chain, like uploading your own documents, or connecting LLocalSearch to services like Google Drive, or Confluence.
-
-#### Long term memory 🧠
-
-Not sure if there is a right way to implement this, but provide the main agent chain with information about the user, like preferences and having an extra Vector DB Namespace per user for persistent information.
-
-## Install Guide
-
-### Docker 🐳
-
-1. Clone the GitHub Repository
-
-```bash
-git@github.com:nilsherzig/LLocalSearch.git
-cd LLocalSearch
-```
-
-2. Create and edit an `.env` file, if you need to change some of the default settings. This is typically only needed if you have Ollama running on a different device or if you want to build a more complex setup (for more than your personal use f.ex.). Please read [Ollama Setup Guide](./Ollama_Guide.md) if you struggle to get the Ollama connection running.
-
-```bash
-touch .env
-code .env # open file with vscode
-nvim .env # open file with neovim
-```
-
-3. Run the containers
-
-```bash
-docker-compose up -d
-```
-
+- 原项目：https://github.com/nilsherzig/LLocalSearch
+- 本分叉仅做保存与兼容维护，欢迎在上游继续参与贡献。
